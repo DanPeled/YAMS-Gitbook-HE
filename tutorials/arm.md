@@ -12,25 +12,28 @@ Mechanism classes are meant to be used with "tightly coupled" mechanisms where t
 
 ## Intro
 
-At the end of this tutorial you will have an `Arm` that will work in both real life and simulation with the same code!
+בסוף המדריך הזה יהיה לכם
+`Arm`
+(זרוע) שתעבוד גם במציאות וגם בהדמייה עם אותו הקוד
+!
 
 {% columns %}
 {% column %}
-#### Simulation
+#### הדמייה
 
 <figure><img src="../.gitbook/assets/arm.gif" alt=""><figcaption></figcaption></figure>
 {% endcolumn %}
 
 {% column %}
-#### Real Life
+#### מציאות
 
 {% embed url="https://www.youtube.com/shorts/sKhi0ieo6WE" %}
 {% endcolumn %}
 {% endcolumns %}
 
-## Details
+## פרטים
 
-This `Arm` will be using the following hardware specs and control details
+ה`Arm` (זרוע) הזו תשתמש במפרטי החומרה ופרטי הבקרה הבאים
 
 * `SparkMax` controlling the `Arm`
 * `12:1` GearBox on the `Arm`
@@ -39,7 +42,7 @@ This `Arm` will be using the following hardware specs and control details
 * Pressing `X` will make the `Arm` go up.
 * Pressing `Y` will make the `Arm` go down.
 
-## Lets create a WPILib Command-Based Project!
+## בואו ניצור פרויקט WPILib Command-Based
 
 {% hint style="success" %}
 IF you already have a project and know how to place the `Arm` mechanism into your own subsystem please skip to [#install-yams](arm.md#install-yams "mention")
@@ -72,21 +75,21 @@ Congratulations! You now have a Command Based robot project!
 
 <figure><img src="../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
 
-### Install YAMS!
+### התקינו את YAMS!
 
-Click on the **WPILib logo** on the **left** pane. Scroll down to **Yet Another Mechanism System** and click **Install**!
+לחצו על **הלוגו של WPILib** בצד **שמאל** של המסך. גללו למטה ל **Yet Another Mechanism System** ולחצו על **Install**!
 
 <figure><img src="../.gitbook/assets/RobotContainer.java - simple_robot - Visual Studio Code 9_2_2025 3_40_21 PM.png" alt=""><figcaption></figcaption></figure>
 
-Congratulations you have now installed YAMS! :tada:
+כל הכבוד התקנתם את YAMS! :tada:
 
-## Lets make an Arm move!
+## בואו נגרום לזרוע לזוז!
 
 {% stepper %}
 {% step %}
-#### Create a `SmartMotorControllerConfig`
+#### צרו `SmartMotorControllerConfig`
 
-We are going to start by configuring out motor controller.
+אנחנו נתחיל בכך שנקנפג את הmotor controller שלנו
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers data-full-width="true"><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -173,15 +176,15 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create our motor controller
+#### ניצור את הmotor controller שלנו
 
-To control our `Arm` motor we will create the vendor motor controller object.
+כדי לשלוט ב`Arm` (זרוע) שלנו אנחנו ניצור vendor motor controller object
 
-First we install `REVLib` by clicking on the WPILib logo in the left bar.
+תחילה נתקין את הספריה של `REVLib` על ידי לחיצה על הלוגו של WPILib בצד השמאלי של המסך.
 
 <figure><img src="../.gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
 
-Now we add it to the `ExampleSubsystem.java`
+עכשיו אחנו נוסיף אותו ל `ExampleSubsystem.java`
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -274,9 +277,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create our `SmartMotorController`
+#### ניצור את ה `SmartMotorController`
 
-Our `SmartMotorController` will easily configure and interface with the vendor motor controller object.
+ה`SmartMotorController` שלנו יקונפג בקלות ויתממשק עם הvendor motor controller object.
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -375,9 +378,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create and Configure our `Arm`
+#### ניצור ונקנפג את ה`Arm` (זרוע) שלנו
 
-Our `Arm` will easily configure the `SmartMotorController` and create a simple and intuitive interface.
+ה`Arm` (זרוע) שלנו תקנפג בקלות את ה״SmartMotorController״ ותיצור interface פשוט ואינטואיטיבי.
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -497,9 +500,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create `Command`s with our `Arm`
+#### ניצור `Command`s (פקודות) עם ה`Arm` (זרוע) שלנו
 
-We use the `Arm` class as a interface to create commands!
+נשתמש במחלקה של ה`Arm` (זרוע) כinterface ליצירת פקודות!
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -655,9 +658,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Bind buttons to our `Arm`
+#### נקשר כפתורים ל`Arm` (זרוע) שלנו
 
-We bind buttons to use the `Commands` from our `Arm`
+אנחנו מקשרים כפתורים כדי להשתמש ב `Commands` (פקודות) מה `Arm` (זרוע) שלנו
 
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -736,30 +739,31 @@ public class RobotContainer {
 {% endstep %}
 
 {% step %}
-#### Simulate our Arm!
+#### נדמה את הזרוע שלנו!
 
-We can use our `Arm` in simulation, with the exact same code that will control the real robot!
+אנחנו נוכל להשתמש ב`Arm` (זרוע) שלנו בהדמייה, עם אותו קוד בדיוק שישלוט ברובוט האמיתי!
 
 <figure><img src="../.gitbook/assets/image (16).png" alt=""><figcaption></figcaption></figure>
 
-Connect an Xbox controller to your system and drag and drop from **System Joysticks** to **Joystick\[0]**
+חברו את השלט Xbox למערכת וגררו ושחררו את ה **System Joysticks** ל **Joystick\[0]**
 
-Open up the Simulated mechanism with **NetworkTables -> SmartDashboard -> Arm -> mechanism**
+פתחו את המנגנון המדומה עם **NetworkTables -> SmartDashboard -> Arm -> mechanism**
 
 <figure><img src="../.gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
 
-Resize **Arm/mechanism** to your liking
+שנו את **Arm/mechanism** לטעמכם
 
-Press **Teleoperated** in **Robot State** then you can use your controller like its controlling the real robot!
+לחצו על **Teleoperated** ב **Robot State** ואז תוכלו להשתמש בשלט כאילו הוא שולט ברובוט האמיתי!
+
 
 <figure><img src="../.gitbook/assets/armTest2.gif" alt=""><figcaption></figcaption></figure>
 
-Congratulations on successfully programming your Arm!! :tada::tada:
+כל הכבוד על תכנות הזרוע בהצלחה!! :tada::tada:
 {% endstep %}
 {% endstepper %}
 
 {% hint style="info" %}
-Examples can be found in the YAMS repository on GitHub.
+ניתן למצוא דוגמאות בYAMS repository שנמצא ב GitHub.
 
 [https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/simple\_arm](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/simple_arm)
 {% endhint %}

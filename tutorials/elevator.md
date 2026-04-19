@@ -1,8 +1,8 @@
 ---
-description: We will learn how to program an Elevator!
+description: אנחנו נלמד איך לתכנת מעלית!
 ---
 
-# Elevator
+# מעלית
 
 {% hint style="danger" %}
 Mechanism classes are meant to be used with "tightly coupled" mechanisms where the Mechanism has 1 or more motor controlling it on a connected shaft, gearbox, or other linkage.
@@ -10,13 +10,13 @@ Mechanism classes are meant to be used with "tightly coupled" mechanisms where t
 **IF** your mechanism is "loosely coupled", you **CAN** still use YAMS. **HOWEVER** you have to create and control the `SmartMotorController` directly as shown in [how-do-i-control-a-mechanism-without-a-mechanism-class.md](../how-to/how-do-i-control-a-mechanism-without-a-mechanism-class.md "mention") OR use `SmartMotorControllerConfig.withLooselyCoupledFollowers(SmartMotorController...)`
 {% endhint %}
 
-## Intro
+## פתיח
 
-At the end of this tutorial you will have an `Elevator` that will work in both real life and simulation with the same code!
+בסוף המדריך הזה תהיה לכם `Elevator` (מעלית) שתעבוד גם במציאות וגם בהדמייה עם אותו הקוד!
 
 {% columns %}
 {% column %}
-#### Simulation
+#### הדמייה
 
 <figure><img src="../.gitbook/assets/Robot Simulation 2025-08-30 18-27-07.gif" alt=""><figcaption></figcaption></figure>
 
@@ -24,7 +24,7 @@ At the end of this tutorial you will have an `Elevator` that will work in both r
 {% endcolumn %}
 
 {% column %}
-#### Real Life
+#### מציאות
 
 {% embed url="https://www.youtube.com/shorts/XKmsW8-85Dg" %}
 {% endcolumn %}
@@ -32,16 +32,16 @@ At the end of this tutorial you will have an `Elevator` that will work in both r
 
 ## Details
 
-This `Elevator` will be using the following hardware specs and control details
+ה`Elevator` (מעלית) הזו תשתמש במפרטים התכנים הבאים:
 
-* `SparkMax` controlling the `Elevator`
-* `12:1` GearBox on the `Elevator`
-* Pressing `A` will make the `Elevator` go to 0.5m
-* Pressing `B` will make the `Elevator` go to 1
-* Pressing `X` will make the `Elevator` go up.
-* Pressing `Y` will make the `Elevator` go down.
+* `SparkMax` (ספרק מקס) ששולט על ה`Elevator` (מעלית)
+* `12:1` גיר בוקס על ה`Elevator` (מעלית)
+* לחיצה על הכפתור `A` יגרום למעלית להגיע ל0.5 מטרים
+* לחיצה על הכפתור `B` יגרום למעלית להגיע למטר 1
+* לחיצה על הכפתור `X` יגרום למעלית לנוע למעלה
+* לחיצה על הכפתור `Y` יגרום למעלית לנוע למטה
 
-## Lets create a WPILib Command-Based Project!
+## בואו ניצור פרויקט WPILib Command-Based Project!
 
 {% hint style="success" %}
 IF you already have a project and know how to place the `Elevator` mechanism into your own subsystem please skip to [#install-yams](elevator.md#install-yams "mention")
@@ -74,21 +74,21 @@ Congratulations! You now have a Command Based robot project!
 
 <figure><img src="../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
 
-### Install YAMS!
+### התקינו את YAMS!
 
-Click on the **WPILib logo** on the **left** pane. Scroll down to **Yet Another Mechanism System** and click **Install**!
+לחצו על ה **WPILib logo** בצד **שמאל** של המסך. גללו למטה ל **Yet Another Mechanism System** ולחצו על הכפתור **Install**!
 
 <figure><img src="../.gitbook/assets/RobotContainer.java - simple_robot - Visual Studio Code 9_2_2025 3_40_21 PM.png" alt=""><figcaption></figcaption></figure>
 
-Congratulations you have now installed YAMS! :tada:
+כל הכבוד התקנתם את YAMS! :tada:
 
-## Lets make an Elevator move!
+## בואו נגרום למעלית לזוז!
 
 {% stepper %}
 {% step %}
-#### Create a `SmartMotorControllerConfig`
+#### צרו `SmartMotorControllerConfig`
 
-We are going to start by configuring out motor controller.
+אנחנו נתחיל בכך שנקנפג את הmotor controller שלנו
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers data-full-width="true"><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -177,15 +177,15 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create our motor controller
+#### ניצור את הmotor controller
 
-To control our `Elevator` motor we will create the vendor motor controller object.
+כדי לשלוט ב`Elevator` (מעלית) שלנו אנחנו ניצור vendor motor controller object.
 
-First we install `REVLib` by clicking on the WPILib logo in the left bar.
+תחילה נתקין את הספריה של `REVLib` על ידי לחיצה על הלוגו של WPILib בצד השמאלי של המסך.
 
 <figure><img src="../.gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
 
-Now we add it to the `ExampleSubsystem.java`
+עכשיו אחנו נוסיף אותו ל`ExampleSubsystem.java`
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -281,9 +281,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create our `SmartMotorController`
+#### ניצור את ה`SmartMotorController`
 
-Our `SmartMotorController` will easily configure and interface with the vendor motor controller object.
+ה`SmartMotorController` שלנו יקונפג בקלות ויתממשק עם הvendor motor controller object.
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -385,9 +385,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create and Configure our `Elevator`
+#### ניצור ונקנפג את ה`Elevator` (מעלית) שלנו
 
-Our `Elevator` will easily configure the `SmartMotorController` and create a simple and intuitive interface.
+ה`Elevator` (מעלית) שלנו תקנפג בקלות את ה`SmartMotorController` ותיצור interface פשוט ואינטואיטיבי.
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -503,9 +503,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Create `Command`s with our `Elevator`
+#### ניצור `Command`s (פקודות) עם ה`Elevator` (מעלית) שלנו
 
-We use the `Elevator` class as a interface to create commands!
+נשתמש במחלקה של ה`Elevator` (מעלית) כinterface ליצירת פקודות!
 
 <pre class="language-java" data-title="ExampleSubsystem.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -657,9 +657,9 @@ public class ExampleSubsystem extends SubsystemBase {
 {% endstep %}
 
 {% step %}
-#### Bind buttons to our `Elevator`
+#### נקשר כפתורים ל`Elevator` (מעלית) שלנו
 
-We bind buttons to use the `Command` from our `Elevator`
+אנחנו מקשרים כפתורים כדי להשתמש ב`Command` (פקודה) מה`Elevator` (מעלית) שלנו
 
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
@@ -738,25 +738,25 @@ public class RobotContainer {
 {% endstep %}
 
 {% step %}
-#### Simulate our Elevator!
+#### נדמה את המעלית שלנו!
 
-We can use our `Elevator` in simulation, with the exact same code that will control the real robot!
+אנחנו נוכל להשתמש ב`Elevator` (מעלית) שלנו בהדמייה, עם אותו קוד בדיוק שישלוט ברובוט האמיתי!
 
 <figure><img src="../.gitbook/assets/image (16).png" alt=""><figcaption></figcaption></figure>
 
-Connect an Xbox controller to your system and drag and drop from **System Joysticks** to **Joystick\[0]**
+חברו את השלט Xbox למערכת וגררו ושחררו את ה **System Joysticks** ל **Joystick\[0]**
 
-Open up the Simulated mechanism with **NetworkTables -> SmartDashboard -> Elevator-> mechanism**
+פתחו את המנגנון המדומה עם **NetworkTables -> SmartDashboard -> Elevator-> mechanism**
 
 <figure><img src="../.gitbook/assets/Robot Simulation 8_30_2025 7_06_08 PM.png" alt=""><figcaption></figcaption></figure>
 
-Resize **Elevator/mechanism** to your liking
+שנו את גודל ה **Elevator/mechanism** לטעמכם
 
-Press **Teleoperated** in **Robot State** then you can use your controller like its controlling the real robot!
+לחצו על **Teleoperated** ב **Robot State** ואז תוכלו להשתמש בשלט כאילו הוא שולט ברובוט האמיתי!
 
 <figure><img src="../.gitbook/assets/Robot Simulation 2025-08-30 18-37-59.gif" alt=""><figcaption></figcaption></figure>
 
-Congratulations on successfully programming your Elevator!! :tada::tada:
+כל הכבוד על תכנות המעלית בהצלחה!! :tada::tada:
 {% endstep %}
 {% endstepper %}
 

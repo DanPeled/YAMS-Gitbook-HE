@@ -1,8 +1,8 @@
 ---
-description: We will learn how to program an Arm!
+description: אנחנו נלמד איך לתכנת זרוע!
 ---
 
-# Arm
+# זרוע
 
 {% hint style="danger" %}
 Mechanism classes are meant to be used with "tightly coupled" mechanisms where the Mechanism has 1 or more motor controlling it on a connected shaft, gearbox, or other linkage.
@@ -10,7 +10,7 @@ Mechanism classes are meant to be used with "tightly coupled" mechanisms where t
 **IF** your mechanism is "loosely coupled", you **CAN** still use YAMS. **HOWEVER** you have to create and control the `SmartMotorController` directly as shown in [how-do-i-control-a-mechanism-without-a-mechanism-class.md](../how-to/how-do-i-control-a-mechanism-without-a-mechanism-class.md "mention") OR use `SmartMotorControllerConfig.withLooselyCoupledFollowers(SmartMotorController...)`
 {% endhint %}
 
-## Intro
+## פתיח
 
 בסוף המדריך הזה יהיה לכם
 `Arm`
@@ -751,7 +751,7 @@ public class RobotContainer {
 
 <figure><img src="../.gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
 
-שנו את **Arm/mechanism** לטעמכם
+שנו את גודל ה **Arm/mechanism** לטעמכם
 
 לחצו על **Teleoperated** ב **Robot State** ואז תוכלו להשתמש בשלט כאילו הוא שולט ברובוט האמיתי!
 
